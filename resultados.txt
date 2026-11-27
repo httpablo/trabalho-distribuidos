@@ -1,0 +1,11 @@
+Benchmark - quebra de senhas por dicionário com regras (SHA-256)
+Entrada: rockyou.txt (14.343.170 palavras) x 50 regras = 717.158.500 candidatas
+Máquina: Lenovo LOQ, RTX 4050 Laptop (sm_89), 10 núcleos (16 threads)
+Média de 3 execuções, cronometrando só a fase de busca.
+
+Versão              Tempo médio   Speedup
+Serial (1 núcleo)     159.83 s       1.0x
+OpenMP (16 threads)    17.40 s       9.2x
+CUDA (RTX 4050)         1.96 s      81.5x
+
+CUDA, tempo total na GPU incluindo as cópias host<->device: 1.98 s (80.7x)

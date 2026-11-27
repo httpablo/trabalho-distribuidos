@@ -1,0 +1,8 @@
+# Dicionario grande (baixar a parte, excede o limite de 100 MB do GitHub)
+rockyou.txt
+
+# Binarios gerados pelo make
+serial
+openmp
+cuda
+teste_sha256
