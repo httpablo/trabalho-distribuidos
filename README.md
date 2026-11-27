@@ -12,14 +12,14 @@ Dado o hash SHA-256 de uma senha, o programa testa as palavras do rockyou com 50
 
 O dicionário não vem no repositório (134 MB). Baixe e extraia na pasta do projeto antes de rodar:
 
-```
+```bash
 wget https://raw.githubusercontent.com/danielmiessler/SecLists/master/Passwords/Leaked-Databases/rockyou.txt.tar.gz
 tar -xzf rockyou.txt.tar.gz
 ```
 
 ## Compilar
 
-```
+```bash
 make
 ```
 
@@ -29,7 +29,7 @@ O Makefile está configurado para a máquina usada no trabalho (nvcc do CUDA 13.
 
 ## Rodar
 
-```
+```bash
 ./serial  rockyou.txt alvos.txt
 ./openmp  rockyou.txt alvos.txt
 ./cuda    rockyou.txt alvos.txt
@@ -39,7 +39,7 @@ O primeiro argumento é o dicionário; o segundo são os hashes alvo. A saída m
 
 O OpenMP aceita um terceiro argumento opcional com o número de threads:
 
-```
+```bash
 ./openmp rockyou.txt alvos.txt 4
 ```
 
@@ -47,7 +47,7 @@ O OpenMP aceita um terceiro argumento opcional com o número de threads:
 
 As senhas alvo em texto ficam em `senhas_alvo.txt`. Para gerar os hashes:
 
-```
+```bash
 ./gerar_alvos.sh senhas_alvo.txt
 ```
 
@@ -55,7 +55,7 @@ Isso regenera o `alvos.txt`.
 
 ## Validar o SHA-256
 
-```
+```bash
 ./teste_sha256 Palmas2025
 echo -n Palmas2025 | sha256sum
 ```
